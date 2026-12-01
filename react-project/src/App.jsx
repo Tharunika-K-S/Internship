@@ -9,7 +9,7 @@ import Service from './pages/Service'
 import Contact from './pages/Contact'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
-
+import Task from './pages/Task'
 const App = () => {
 
     return (
@@ -32,6 +32,8 @@ const App = () => {
                     path="/productDetails/:id"
                     element={<ProductDetails />}
                 />
+
+                <Route path="/tasks" element={<Task />} />
 
             </Routes>
         </>

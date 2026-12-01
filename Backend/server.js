@@ -1,54 +1,31 @@
+const express = require('express');
+const connectDB = require('./config/db');
+const helmet=require('helmet')
+const app = express();
+const cors=require('cors')
+const errorHandler=require('./middleware/errorMiddleware')
+require('dotenv').config();
 
-require('dotenv').config()
-
-const express = require('express')
-const connectDB = require('./config/db')
-const helmet = require('helmet')
-
-const app = express()
-
-const errorHandler = require('./middleware/errorMiddleware')
-
-app.use(express.json())
-
-connectDB()
-
-// Security headers
+connectDB();
+app.use(cors({
+    origin: 'http://localhost:5173',
+}))
 app.use(helmet())
+app.use(express.json());//accessing data from req it will convert raw data into json format
 
-// Print response headers
-app.use((req, res, next) => {
-
-    res.on('finish', () => {
-
-        console.log('\n========== RESPONSE HEADERS ==========')
-
-        console.log(res.getHeaders())
-
-        console.log('\n========== ALL SENT HEADERS ==========')
-
-        console.log(res.getHeaders())
-
-        console.log('======================================\n')
-    })
-
-    next()
-})
-
-// Routes
-app.use('/tasks', require('./routes/taskRoutes'))
+app.use('/tasks', require('./routes/taskRoutes'));
+app.use('/api', require('./routes/uploadRoutes'));
 
 app.get('/', (req, res) => {
-    res.send("Get api working")
-})
+    console.log(res.getHeaders());
+    res.send("Get API working");
+});
 
 app.get('/api', (req, res) => {
-    res.send("Get api")
-})
-
-// Error Handler - Always after routes
+    console.log(res.getHeaders());
+    res.send("Get API working");
+});
 app.use(errorHandler)
-
 app.listen(3000, () => {
-    console.log('server running on 3000')
-})
+    console.log('Server running on port 3000');
+});

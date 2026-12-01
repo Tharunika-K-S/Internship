@@ -1,10 +1,8 @@
-
 const Task = require('../models/Task');
 
-// CREATE TASK
-const createTask = async (req, res, next) => {
+const createTask = async (req, res,next) => {
     try {
-        const { title, description, status, priority } = req.body;
+        const { title, description,status,priority } = req.body;
 
         const task = await Task.create({
             title,
@@ -14,102 +12,58 @@ const createTask = async (req, res, next) => {
         });
 
         res.status(201).json({
-            msg: 'Task created successfully',
+            msg: "Task created successfully",
             data: task
         });
-
-    } catch (error) {
+    }
+    catch (error) {
         next(error);
+
     }
 };
-
-// GET ALL TASKS
-const getTasks = async (req, res, next) => {
+const getTasks = async (req, res,next) => {
     try {
         const tasks = await Task.find();
-
-        res.status(200).json({
-            data: tasks
-        });
-
+        res.status(200).json({data: tasks});
     } catch (error) {
-        next(error);
+        next(error)
     }
 };
-
-// GET TASK BY ID
-const getTaskById = async (req, res, next) => {
+const getTaskById = async (req, res,next) => {
     try {
         const task = await Task.findById(req.params.id);
-
-        if (!task) {
-            return res.status(404).json({
-                msg: 'Task not found'
-            });
+        if(!task){
+            return res.status(404).json({msg:"Task not found"});
         }
-
-        res.status(200).json({
-            data: task
-        });
-
+        res.status(200).json({data: task});
     } catch (error) {
-        next(error);
+        next(error)
     }
 };
-
-// UPDATE TASK
-const updateTask = async (req, res, next) => {
-    try {
-        const task = await Task.findByIdAndUpdate(
-            req.params.id,
-            { $set: req.body },
-            {
-                new: true,
-                runValidators: true
-            }
-        );
-
-        if (!task) {
-            return res.status(404).json({
-                msg: 'Task not found'
-            });
+const updateTask=async(req,res,next)=>{
+    try{
+        const task=await Task.findByIdAndUpdate(req.params.id,req.body,{new:true, runValidators: true});
+        if(!task){
+            return res.status(404).json({msg:"Task not found"});
         }
-
-        res.status(200).json({
-            msg: 'Task updated successfully',
-            data: task
-        });
-
-    } catch (error) {
-        next(error);
+         res.status(200).json({msg:"Task updated successfully",data:task})
     }
-};
-
-// DELETE TASK
-const deleteTask = async (req, res, next) => {
-    try {
-        const task = await Task.findByIdAndDelete(req.params.id);
-
-        if (!task) {
-            return res.status(404).json({
-                msg: 'Task not found'
-            });
+    catch(error){
+         next(error)
+         
+    }
+}
+const deleteTask=async(req,res,next)=>{
+    try{
+       const task=await Task.findByIdAndDelete(req.params.id);
+       if(!task){
+            return res.status(404).json({msg:"Task not found"});
         }
-
-        res.status(200).json({
-            msg: 'Task deleted successfully',
-            data: task
-        });
-
-    } catch (error) {
-        next(error);
+         res.status(200).json({msg:"Task deleted successfully",data:task})
     }
-};
-
-module.exports = {
-    createTask,
-    getTasks,
-    getTaskById,
-    updateTask,
-    deleteTask
-};
+    catch(error){
+        next(error)
+    }
+    
+}
+module.exports = { createTask, getTasks, getTaskById,updateTask,deleteTask};
