@@ -8,7 +8,8 @@ const createTask = async (req, res,next) => {
             title,
             description,
             status,
-            priority
+            priority,
+            user:req.user.id
         });
 
         res.status(201).json({
@@ -23,7 +24,7 @@ const createTask = async (req, res,next) => {
 };
 const getTasks = async (req, res,next) => {
     try {
-        const tasks = await Task.find();
+        const tasks = await Task.find({ user: req.user.id });
         res.status(200).json({data: tasks});
     } catch (error) {
         next(error)
@@ -31,7 +32,7 @@ const getTasks = async (req, res,next) => {
 };
 const getTaskById = async (req, res,next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const task = await Task.findById(req.params.id,{ user: req.user.id });
         if(!task){
             return res.status(404).json({msg:"Task not found"});
         }
@@ -42,7 +43,7 @@ const getTaskById = async (req, res,next) => {
 };
 const updateTask=async(req,res,next)=>{
     try{
-        const task=await Task.findByIdAndUpdate(req.params.id,req.body,{new:true, runValidators: true});
+        const task=await Task.findByIdAndUpdate(req.params.id,req.body,{user:req.user.id},{new:true, runValidators: true});
         if(!task){
             return res.status(404).json({msg:"Task not found"});
         }
@@ -55,7 +56,7 @@ const updateTask=async(req,res,next)=>{
 }
 const deleteTask=async(req,res,next)=>{
     try{
-       const task=await Task.findByIdAndDelete(req.params.id);
+       const task=await Task.findByIdAndDelete(req.params.id,{user:req.user.id});
        if(!task){
             return res.status(404).json({msg:"Task not found"});
         }
