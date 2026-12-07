@@ -20,6 +20,13 @@ const Login = () => {
             const response = await API.post('/auth/login', { email, password })
             setMessage(response.data.msg || 'Login successful.')
             setIsSuccess(true)
+            if (response.data.jwtToken) {
+                localStorage.setItem('authToken', response.data.jwtToken)
+            }
+            if (response.data.user?.id) {
+                localStorage.setItem('currentUserId', response.data.user.id)
+                localStorage.setItem('currentUserName', response.data.user.name || '')
+            }
         } catch (error) {
             setMessage(
                 error.response?.data?.msg ||
