@@ -31,8 +31,8 @@ const io = new Server(server, {
 // Express middleware
 app.use(cors({
     origin: [
-        'http://localhost:5173',
-        'http://localhost:5174'
+        'https://internship-nu-ten.vercel.app/',
+        
     ],
     credentials: true
 }));
